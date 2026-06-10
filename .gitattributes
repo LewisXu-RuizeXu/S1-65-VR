@@ -1,0 +1,16 @@
+* text=auto
+
+*.cs text
+*.shader text
+*.cginc text
+*.hlsl text
+
+*.unity text
+*.prefab text
+*.mat text
+*.asset text
+*.meta text
+
+*.anim text
+*.controller text
+*.overrideController text

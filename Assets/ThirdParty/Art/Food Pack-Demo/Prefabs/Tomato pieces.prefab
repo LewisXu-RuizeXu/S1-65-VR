@@ -1,0 +1,483 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5478392718884501202
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1888932024367734558}
+  m_Layer: 0
+  m_Name: Tomato pieces
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1888932024367734558
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5478392718884501202}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.039, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5709651965852431454}
+  - {fileID: 7954049216380171675}
+  - {fileID: 6977653478247437877}
+  - {fileID: 614717929182356094}
+  - {fileID: 3185363245332879640}
+  - {fileID: 7224559429278201097}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &787313775550550630
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.453
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (6)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &3185363245332879640 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 787313775550550630}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &3341211296194029824
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.5769997
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (5)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &614717929182356094 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 3341211296194029824}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &4799568150402432631
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.3129997
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (7)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &7224559429278201097 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 4799568150402432631}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5047459401295043915
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.6759996
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (4)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &6977653478247437877 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 5047459401295043915}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &5240996811535089381
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.8009996
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (3)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &7954049216380171675 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 5240996811535089381}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &7630634325786902304
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1888932024367734558}
+    m_Modifications:
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5817804
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.2869898
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalScale.z
+      value: -0.60108775
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.9182997
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 1.6607
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -7.042
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.6912049
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.6233888
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.24481896
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0.27145147
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -46.791
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -81.356
+      objectReference: {fileID: 0}
+    - target: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 83.677
+      objectReference: {fileID: 0}
+    - target: {fileID: 3283801320852607428, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+      propertyPath: m_Name
+      value: Tomato Quarter (2)
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+--- !u!4 &5709651965852431454 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2799470179104361342, guid: 0033046e0c84a0746ae7eeb32282a7c8, type: 3}
+  m_PrefabInstance: {fileID: 7630634325786902304}
+  m_PrefabAsset: {fileID: 0}

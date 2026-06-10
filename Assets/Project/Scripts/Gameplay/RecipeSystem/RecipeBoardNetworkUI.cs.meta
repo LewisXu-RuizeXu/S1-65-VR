@@ -1,0 +1,13 @@
+fileFormatVersion: 2
+guid: c631a086ef5c04c9696812cc4739d869
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - recipeText: {instanceID: 0}
+  - currentRecipe: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

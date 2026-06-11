@@ -78,7 +78,7 @@ Assets/Project/
 |   |-- MultipleScene/
 |   |   `-- multiple_scene_kitchen.unity
 |   `-- Singleplayer/
-|       `-- yingji_scene_kitchen.unity
+|       `-- Single_scene_kitchen.unity
 `-- Scripts/
     |-- DataloggingSystem/
     |-- Gameplay/

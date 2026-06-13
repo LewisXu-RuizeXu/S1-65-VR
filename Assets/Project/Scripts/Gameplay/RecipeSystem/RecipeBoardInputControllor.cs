@@ -5,11 +5,6 @@ using XRInputDevices = UnityEngine.XR.InputDevices;
 using XRNode = UnityEngine.XR.XRNode;
 using XRCommonUsages = UnityEngine.XR.CommonUsages;
 
-/// <summary>
-/// Handles keyboard and VR controller interactions for the
-/// recipe board, allowing players to start and stop the
-/// recipe timer through networked UI requests.
-/// </summary>
 public class RecipeBoardInputController : MonoBehaviour
 {
     [SerializeField] private RecipeBoardNetworkUI recipeBoard;

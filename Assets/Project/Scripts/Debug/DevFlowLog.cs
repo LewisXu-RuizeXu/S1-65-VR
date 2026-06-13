@@ -5,12 +5,6 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-/// <summary>
-/// Provides centralized development logging utilities for debugging gameplay,
-/// networking, object state changes, and interaction flow. Supports structured
-/// console output, detailed object inspection, and optional log file generation
-/// for troubleshooting and runtime analysis.
-/// </summary>
 public static class DevFlowLog
 {
     public static bool Enabled = true;

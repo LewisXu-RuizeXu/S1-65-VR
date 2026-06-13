@@ -1,21 +1,12 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
-
-/// <summary>
-/// Keeps plated food attached to a plate and disables
-/// its independent interaction and physics behaviour.
-/// </summary>
 public class PlateContentFollower : MonoBehaviour
 {
     private Plate plate;
 
     public Plate Plate => plate;
 
-    /// <summary>
-    /// Attaches a food object to a plate and converts it
-    /// into plate-controlled content.
-    /// </summary>
     public static void Attach(GameObject content, Plate targetPlate)
     {
         if (content == null || targetPlate == null)
@@ -34,10 +25,6 @@ public class PlateContentFollower : MonoBehaviour
         follower.DisableIndependentInteraction();
     }
 
-    /// <summary>
-    /// Updates the content transform to match the plate's
-    /// designated food attachment point.
-    /// </summary>
     private void LateUpdate()
     {
         ApplyPlatePose();
@@ -53,11 +40,7 @@ public class PlateContentFollower : MonoBehaviour
         Transform foodPoint = plate.GetFoodPoint();
         transform.SetPositionAndRotation(foodPoint.position, foodPoint.rotation);
     }
-    /// <summary>
-    /// Disables grabbing, collisions, and physics so the
-    /// content behaves as part of the plate rather than
-    /// an independent interactable object.
-    /// </summary>
+
     private void DisableIndependentInteraction()
     {
         XRGrabInteractable[] grabInteractables = GetComponentsInChildren<XRGrabInteractable>(true);

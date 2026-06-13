@@ -5,13 +5,6 @@ using System.Text;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Server-side data collection manager responsible for:
-/// - Multi-user VR pose recording
-/// - Gameplay event logging
-/// - Player performance analytics
-/// </summary>
-
 public class HostDataManager : MonoBehaviour
 {
     public static HostDataManager Instance { get; private set; }
@@ -243,7 +236,7 @@ public class HostDataManager : MonoBehaviour
             hasData = true
         };
     }
-    // Generates the column structure for wide-format pose recording.
+
     private string BuildWidePoseHeader()
     {
         StringBuilder sb = new StringBuilder();
@@ -311,7 +304,6 @@ public class HostDataManager : MonoBehaviour
         sb.Append($",{rot.x},{rot.y},{rot.z},{rot.w}");
     }
 
-    // Preserves CSV structure when no pose data is available for a client.
     private void AppendEmptyClientData(StringBuilder sb)
     {
         sb.Append(",");      // sourceTimestamp
@@ -325,10 +317,6 @@ public class HostDataManager : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Records gameplay interactions independently from pose data
-    /// to support behavioural analysis.
-    /// </summary>
     public void WriteEvent(
         ulong clientId,
         double serverTimestamp,
@@ -389,11 +377,6 @@ public class HostDataManager : MonoBehaviour
         Debug.Log($"[HostDataManager] Wide pose saved: {poseFilePath}");
         Debug.Log($"[HostDataManager] Event saved: {eventFilePath}");
     }
-
-    /// <summary>
-    /// Exports aggregated player performance metrics
-    /// collected during the session.
-    /// </summary>
     private void ExportPlayerStatsCSV()
     {
         foreach (var p in playerStats.Values)
@@ -448,16 +431,15 @@ public class HostDataManager : MonoBehaviour
         Debug.Log($"PlayerStats saved: {statsPath}");
     }
 
-    // Ensures all pending data is written before application shutdown.
     private void OnApplicationQuit()
     {
         StopRecording();
     }
 
-    // Fallback cleanup in case the manager is destroyed unexpectedly.
     private void OnDestroy()
     {
         StopRecording();
     }
-}
-
+}   
+    
+    

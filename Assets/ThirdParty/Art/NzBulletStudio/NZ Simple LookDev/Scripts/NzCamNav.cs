@@ -13,28 +13,24 @@ namespace NzBulletLookDev
         public float zoomSpeed = 10f;
         private Vector3 targetOffset = Vector3.zero;
         private Vector3 targetPosition;
-
-
+    
+    
         // Use this for initialization
-        void Start()
-        {
+        void Start() {
             if (target != null) transform.LookAt(target);
         }
-
-
-
-        void Update()
-        {
+    
+    
+    
+        void Update() {
             targetPosition = target.position + targetOffset;
-
-
-            if (target != null)
-            {
+    
+    
+            if (target != null) {
                 targetPosition = target.position + targetOffset;
-
+    
                 // Left Mouse to Orbit
-                if (Input.GetMouseButton(0))
-                {
+                if (Input.GetMouseButton(0)) {
                     transform.RotateAround(targetPosition, Vector3.up, Input.GetAxis("Mouse X") * orbitSpeed);
                     float pitchAngle = Vector3.Angle(Vector3.up, transform.forward);
                     float pitchDelta = -Input.GetAxis("Mouse Y") * orbitSpeed;
@@ -42,10 +38,10 @@ namespace NzBulletLookDev
                     pitchDelta = newAngle - pitchAngle;
                     transform.RotateAround(targetPosition, transform.right, pitchDelta);
                 }
-
+    
                 // Scroll to Zoom
                 transform.position += transform.forward * Input.GetAxis("Mouse ScrollWheel") * zoomSpeed;
-
+    
             }
         }
     }

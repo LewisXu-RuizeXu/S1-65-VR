@@ -1,11 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Manages the visual representation of a cooking pot by updating
-/// pot and soup appearance based on the current cooking state,
-/// including soup visibility and color transitions during the
-/// cooking process.
-/// </summary>
 public class PotVisual : MonoBehaviour
 {
     [Header("Pot Body")]

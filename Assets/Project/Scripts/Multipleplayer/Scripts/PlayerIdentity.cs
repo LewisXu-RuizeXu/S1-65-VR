@@ -1,10 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Assigns and synchronizes a unique player identifier
-/// based on the client's network ownership.
-/// </summary>
 public class PlayerIdentity : NetworkBehaviour
 {
     public NetworkVariable<int> playerId = new NetworkVariable<int>();

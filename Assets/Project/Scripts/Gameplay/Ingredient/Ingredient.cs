@@ -1,10 +1,7 @@
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
-/// <summary>
-/// Reports pickup interactions for ingredient objects
-/// when they are grabbed by a player.
-/// </summary>
+
 public class Ingredient : MonoBehaviour
 {
     private IngredientSpawner spawner;

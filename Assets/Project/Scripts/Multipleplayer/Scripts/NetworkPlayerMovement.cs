@@ -28,7 +28,7 @@ public class NetworkPlayerMovement : NetworkBehaviour
 
         Vector3 move = new Vector3(x, 0f, z);
         Vector3 newPosition = transform.position + move * moveSpeed * Time.deltaTime;
-
+        
         networkPosition.Value = newPosition;
     }
 

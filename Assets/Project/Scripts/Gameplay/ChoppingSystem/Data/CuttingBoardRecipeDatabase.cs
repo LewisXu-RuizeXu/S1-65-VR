@@ -1,10 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// <summary>
-/// Stores ingredient-to-product recipes used by
-/// the cutting board processing system.
-/// </summary>
 public class CuttingBoardRecipeDatabase : MonoBehaviour
 {
     [Header("Ingredient Mapping")]
@@ -17,10 +13,6 @@ public class CuttingBoardRecipeDatabase : MonoBehaviour
         BuildIngredientMap();
     }
 
-    /// <summary>
-    /// Builds a lookup table for converting ingredient tags
-    /// into their corresponding output prefabs.
-    /// </summary>
     private void BuildIngredientMap()
     {
         ingredientMapDict = new Dictionary<string, GameObject>();
@@ -57,10 +49,6 @@ public class CuttingBoardRecipeDatabase : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Attempts to retrieve the processed output prefab
-    /// associated with the specified ingredient tag.
-    /// </summary>
     public bool TryGetOutputPrefab(string ingredientTag, out GameObject outputPrefab)
     {
         outputPrefab = null;

@@ -3,11 +3,6 @@ using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Manages the network-synchronized recipe board UI, including recipe display,
-/// shared timer control, countdown synchronization, and round state updates
-/// across all connected clients.
-/// </summary>
 public class RecipeBoardNetworkUI : NetworkBehaviour
 {
     [Header("UI Reference")]

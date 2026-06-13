@@ -2,29 +2,19 @@
 using Unity.Netcode;
 using Unity.XR.CoreUtils;
 
-/// <summary>
-/// Client-side component that captures local VR tracking data
-/// and periodically sends pose updates to the server.
-/// </summary>
 public class LocalVRDataReporter : NetworkBehaviour
 {
-    // References to local XR tracking objects.
     [Header("XR References")]
     public XROrigin xrOrigin;
     public Transform head;
     public Transform leftHand;
     public Transform rightHand;
 
-    // Pose transmission frequency.
     [Header("Send Settings")]
     public float sendInterval = 1f / 60f;
 
     private float timer;
 
-    /// <summary>
-    /// Automatically locates XR tracking objects when references
-    /// have not been assigned manually.
-    /// </summary>
     private void Start()
     {
         if (xrOrigin == null)
@@ -37,7 +27,6 @@ public class LocalVRDataReporter : NetworkBehaviour
         {
             Transform[] children = xrOrigin.GetComponentsInChildren<Transform>(true);
 
-            // Locate controller transforms by name within the XR hierarchy.
             foreach (Transform t in children)
             {
                 string lower = t.name.ToLower();
@@ -51,10 +40,6 @@ public class LocalVRDataReporter : NetworkBehaviour
         }
     }
 
-    /// <summary>
-    /// Sends the latest headset and controller poses
-    /// to the server at a fixed interval.
-    /// </summary>
     private void Update()
     {
         if (NetworkManager.Singleton == null ||

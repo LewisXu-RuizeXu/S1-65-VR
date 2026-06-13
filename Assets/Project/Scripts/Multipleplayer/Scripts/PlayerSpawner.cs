@@ -1,10 +1,6 @@
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Spawns network player objects when the host starts
-/// or when new clients join the session.
-/// </summary>
 public class PlayerSpawner : MonoBehaviour
 {
     [SerializeField] private NetworkPrefabsList networkPrefabsList;
@@ -27,10 +23,6 @@ public class PlayerSpawner : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Creates the host player's network object after
-    /// the server has finished initialization.
-    /// </summary>
     private void OnServerStarted()
     {
         Debug.Log("Server started, spawning host player");
@@ -46,9 +38,6 @@ public class PlayerSpawner : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Creates and assigns a player object for the specified client.
-    /// </summary>
     private void SpawnPlayerForClient(ulong clientId)
     {
         if (NetworkManager.Singleton.ConnectedClients.TryGetValue(clientId, out NetworkClient client)

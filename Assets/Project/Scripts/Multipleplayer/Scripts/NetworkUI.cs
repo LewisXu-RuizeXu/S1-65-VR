@@ -4,14 +4,6 @@ using UnityEngine;
 using System.Net;
 using System.Net.Sockets;
 
-/// <summary>
-/// Simple in-game networking interface used to start
-/// host or client sessions and configure connection settings.
-///
-/// Provides basic connection management for Netcode for
-/// GameObjects, including IP address, port selection,
-/// and application shutdown handling.
-/// </summary>
 public class NetworkUI : MonoBehaviour
 {
     private string ipAddress = "127.0.0.1";
@@ -31,18 +23,18 @@ public class NetworkUI : MonoBehaviour
     private void ExitApplication()
     {
         Debug.Log("Exiting application...");
-
+        
         if (NetworkManager.Singleton != null && (NetworkManager.Singleton.IsClient || NetworkManager.Singleton.IsServer))
         {
             NetworkManager.Singleton.Shutdown();
             Debug.Log("Network shutdown complete");
         }
 
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
+        #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+        #else
             Application.Quit();
-#endif
+        #endif
     }
 
     private void OnGUI()
@@ -108,7 +100,7 @@ public class NetworkUI : MonoBehaviour
                     {
                         return;
                     }
-
+                    
                     string targetAddress = ipAddress.Trim();
                     if (string.IsNullOrEmpty(targetAddress))
                     {
@@ -127,7 +119,7 @@ public class NetworkUI : MonoBehaviour
 
                     Debug.Log($"Setting connection data to {targetAddress}:{port}");
                     transport.SetConnectionData(targetAddress, port);
-
+                    
                     Debug.Log("Calling StartClient()");
                     if (!NetworkManager.Singleton.StartClient())
                     {

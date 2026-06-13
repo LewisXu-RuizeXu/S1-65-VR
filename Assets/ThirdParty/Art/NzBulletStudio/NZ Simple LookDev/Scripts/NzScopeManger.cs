@@ -13,50 +13,50 @@ namespace NzBulletLookDev
         private int currentModel;
         public int storedModel;
         public GameObject ScopeController;
-
-
-
+    
+    
+    
         private void Awake()
         {
             SelectSkin(0);
         }
-
-        private void OnEnable()
+    
+        private void OnEnable() 
         {
-
-            ScopeController.SetActive(true);
-
+    
+            ScopeController.SetActive(true); 
+           
         }
-
-        private void OnDisable()
+    
+        private void OnDisable() 
         {
             //IconContainer.SetActive(false); 
-
+    
             if (ScopeController != null)
-            {
-                ScopeController.SetActive(false);
-            }
+            {     
+                ScopeController.SetActive(false); 
+            }    
         }
-
-
-
+    
+    
+    
         private void SelectSkin(int _index)
-        {
-            previousButton.interactable = (_index != 0);
-            nextButton.interactable = (_index != transform.childCount - 1);
-
-            for (int i = 0; i < transform.childCount; i++)
             {
-                transform.GetChild(i).gameObject.SetActive(i == _index);
+                previousButton.interactable = (_index != 0);
+                nextButton.interactable = (_index != transform.childCount-1);
+        
+                for (int i = 0; i < transform.childCount; i++)
+                {
+                    transform.GetChild(i).gameObject.SetActive(i == _index);
+                }
             }
-        }
-
-        public void ChangeSkin(int _change)
-        {
-            currentModel += _change;
-            SelectSkin(currentModel);
-            //storedModel += _change;
-        }
-
+        
+            public void ChangeSkin(int _change)
+            {
+                currentModel += _change;
+                SelectSkin(currentModel);
+                //storedModel += _change;
+            }
+    
     }
 }

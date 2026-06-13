@@ -1,15 +1,7 @@
 using UnityEngine;
 
-/// <summary>
-/// Utility methods for calculating world-space bounds
-/// from renderers or colliders within a GameObject hierarchy.
-/// </summary>
 public static class BoundsUtility
 {
-    /// <summary>
-    /// Attempts to compute the combined world-space bounds
-    /// of a GameObject and all of its children.
-    /// </summary>
     public static bool TryGetWorldBounds(GameObject root, out Bounds bounds)
     {
         bounds = default;

@@ -2,10 +2,6 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-/// <summary>
-/// Automatically loads the multiplayer room scene
-/// once the host/server becomes available.
-/// </summary>
 public class NetworkRoomSceneLoader : MonoBehaviour
 {
     [SerializeField] private string roomSceneName = "multiple_scene_kitchen";

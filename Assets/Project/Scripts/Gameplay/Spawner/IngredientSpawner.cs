@@ -2,11 +2,6 @@ using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Maintains ingredient availability by automatically
-/// respawning ingredients when none are present near
-/// the designated spawn location.
-/// </summary>
 public class IngredientSpawner : MonoBehaviour
 {
     [Header("Spawn")]
@@ -21,10 +16,6 @@ public class IngredientSpawner : MonoBehaviour
     private bool isRespawning = false;
     private bool IsNetworkActive => NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
 
-    /// <summary>
-    /// Initializes the spawner and performs the first spawn
-    /// when server authority becomes available.
-    /// </summary>
     private void Start()
     {
         if (NetworkManager.Singleton == null)
@@ -54,10 +45,6 @@ public class IngredientSpawner : MonoBehaviour
         TrySpawn();
     }
 
-    /// <summary>
-    /// Monitors ingredient availability and schedules
-    /// a replacement when no valid ingredient is detected.
-    /// </summary>
     private void Update()
     {
         if (NetworkManager.Singleton != null && (!NetworkManager.Singleton.IsListening || !NetworkManager.Singleton.IsServer))
@@ -132,13 +119,10 @@ public class IngredientSpawner : MonoBehaviour
 
         if (IsNetworkActive && instance.TryGetComponent(out NetworkObject networkObject) && !networkObject.IsSpawned)
         {
-            // Server-authoritative spawning ensures a consistent
-            // ingredient state across all connected clients.
             networkObject.Spawn();
         }
     }
 
-    // Visualizes the ingredient detection area in the editor.
     private void OnDrawGizmosSelected()
     {
         Transform point = spawnPoint != null ? spawnPoint : transform;

@@ -5,55 +5,26 @@ using UnityEngine.XR.Interaction.Toolkit.Filtering;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
-/// <summary>
-/// Networked grab ownership controller.
-///
-/// Prevents multiple clients from grabbing the same object
-/// simultaneously by maintaining a server-authoritative
-/// ownership lock and synchronizing grab state across clients.
-/// </summary>
 public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
 {
-    #region Constants
-
     private const ulong NoHolderClientId = ulong.MaxValue;
-
-    // Custom message names
-    private const string GrabRequestMessageName =
-        "NetworkGrabOwnership_GrabRequest";
-
-    private const string ReleaseRequestMessageName =
-        "NetworkGrabOwnership_ReleaseRequest";
-
-    private const string DenyGrabMessageName =
-        "NetworkGrabOwnership_DenyGrab";
-
-    // Request throttling
+    private const string GrabRequestMessageName = "NetworkGrabOwnership_GrabRequest";
+    private const string ReleaseRequestMessageName = "NetworkGrabOwnership_ReleaseRequest";
+    private const string DenyGrabMessageName = "NetworkGrabOwnership_DenyGrab";
     private const float OwnershipRequestIntervalSeconds = 0.1f;
+
     private const float TryPickupEventIntervalSeconds = 0.25f;
-
-    #endregion
-
-    #region Static Registration State
 
     private static NetworkManager registeredNetworkManager = null;
     private static bool serverMessagesRegistered = false;
     private static bool clientMessagesRegistered = false;
 
-    #endregion
-
-    #region Component References and Timers
-
     private XRGrabInteractable grabInteractable;
-
     private float nextOwnershipRequestTime = 0f;
     private float nextTryPickupEventTime = 0f;
 
     public bool canProcess => isActiveAndEnabled;
 
-    #endregion
-
-    #region Networked Grab Lock State
     private readonly NetworkVariable<bool> isHeld = new NetworkVariable<bool>(
         false,
         NetworkVariableReadPermission.Everyone,
@@ -63,7 +34,35 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         NoHolderClientId,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server);
-    #endregion
+
+    public bool IsHeldByAnyClient => isHeld.Value && holderClientId.Value != NoHolderClientId;
+
+    public void ReleaseHoldLockForLocalClient(string reason)
+    {
+        if (NetworkObject == null || !NetworkObject.IsSpawned || NetworkManager.Singleton == null)
+        {
+            return;
+        }
+
+        ulong localClientId = NetworkManager.Singleton.LocalClientId;
+
+        if (!isHeld.Value || holderClientId.Value != localClientId)
+        {
+            return;
+        }
+
+        LogFlow("RELEASE_HELD_LOCK_FOR_LOCAL_CLIENT", $"reason={reason}");
+
+        if (NetworkManager.Singleton.IsServer)
+        {
+            ServerTryEndGrab(localClientId);
+        }
+        else
+        {
+            ReleaseGrabOwnership();
+        }
+    }
+
     private void Awake()
     {
         grabInteractable = GetComponent<XRGrabInteractable>();
@@ -123,36 +122,6 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         grabInteractable.selectEntered.RemoveListener(OnGrab);
         grabInteractable.selectExited.RemoveListener(OnRelease);
     }
-
-    #region Public API
-    public bool IsHeldByAnyClient => isHeld.Value && holderClientId.Value != NoHolderClientId;
-
-    public void ReleaseHoldLockForLocalClient(string reason)
-    {
-        if (NetworkObject == null || !NetworkObject.IsSpawned || NetworkManager.Singleton == null)
-        {
-            return;
-        }
-
-        ulong localClientId = NetworkManager.Singleton.LocalClientId;
-
-        if (!isHeld.Value || holderClientId.Value != localClientId)
-        {
-            return;
-        }
-
-        LogFlow("RELEASE_HELD_LOCK_FOR_LOCAL_CLIENT", $"reason={reason}");
-
-        if (NetworkManager.Singleton.IsServer)
-        {
-            ServerTryEndGrab(localClientId);
-        }
-        else
-        {
-            ReleaseGrabOwnership();
-        }
-    }
-
 
     public static bool IsClientHoldingObject(ulong clientId)
     {
@@ -225,14 +194,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         holderClientId.Value = NoHolderClientId;
         LogFlow("SERVER_RESET_RELEASED_GRAB_STATE", $"reason={reason}, wasHeld={wasHeld}, previousHolder={FormatClientId(previousHolderClientId)}");
     }
-    #endregion
 
-    #region XR Interaction Callbacks
-
-    /// <summary>
-    /// XR selection filter that validates whether the
-    /// local client is allowed to begin a grab operation.
-    /// </summary>
     public bool Process(IXRSelectInteractor interactor, IXRSelectInteractable interactable)
     {
         if (NetworkManager.Singleton == null ||
@@ -255,6 +217,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
 
         ulong localClientId = NetworkManager.Singleton.LocalClientId;
 
+        // 记录尝试抓取
         LogTryToPickupThrottled(
             $"interactor={FormatInteractor(interactor)}"
         );
@@ -320,6 +283,8 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         }
 
         PrepareForLocalGrab();
+
+        // 记录成功 Pickup
         LogInteractionEvent(
             "Pickup",
             $"success_interactor={FormatInteractor(args.interactorObject)}"
@@ -350,6 +315,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
 
         LogFlow("SELECT_EXIT_ON_RELEASE", $"interactor={FormatInteractor(args.interactorObject)}");
 
+        // 记录 Release
         LogInteractionEvent(
             "Release",
             $"success_interactor={FormatInteractor(args.interactorObject)}"
@@ -364,9 +330,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
             ReleaseGrabOwnership();
         }
     }
-    #endregion
 
-    #region Server Ownership Control
     private void ServerTryBeginGrab(ulong clientId)
     {
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer)
@@ -411,9 +375,6 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         LogFlow("LOCK_RELEASED", $"releasedClient={FormatClientId(clientId)}");
     }
 
-    #endregion
-
-    #region Network State Synchronization
     private void OnHeldStateChanged(bool previousValue, bool newValue)
     {
         ApplyLocalInteractionState();
@@ -450,9 +411,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
             ForceReleaseLocalSelection();
         }
     }
-    #endregion
 
-    #region Local Interaction Handling
     private void DenyLocalGrab()
     {
         LogInteractionEvent("PickupDenied", "deny_message_received");
@@ -510,9 +469,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
             rb.useGravity = false;
         }
     }
-    #endregion
 
-    #region Ownership Requests
     private void RequestGrabOwnership()
     {
         LogFlow("REQUEST_OWNERSHIP_SEND", $"requester={FormatLocalClientId()}");
@@ -600,9 +557,6 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         LogFlow("DENY_MESSAGE_SENT", $"target={FormatClientId(targetClientId)}");
     }
 
-    #endregion
-
-    #region Custom Message Registration
     private static void RegisterNetworkMessages()
     {
         NetworkManager networkManager = NetworkManager.Singleton;
@@ -665,12 +619,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
             OnDenyGrabMessage);
         clientMessagesRegistered = true;
     }
-    #endregion
 
-    #region Custom Message Handlers
-
-    // Custom messages supplement standard RPCs
-    // to reduce grab ownership synchronization latency.
     private static void OnGrabRequestMessage(ulong senderClientId, FastBufferReader reader)
     {
         if (!TryGetGrabOwnershipFromMessage(reader, out NetworkGrabOwnership grabOwnership))
@@ -725,9 +674,6 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
         return networkObject.TryGetComponent(out grabOwnership);
     }
 
-    #endregion
-
-    #region Analytics Logging
     private void LogTryToPickupThrottled(string detail)
     {
         if (Time.time < nextTryPickupEventTime)
@@ -753,9 +699,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
             detail
         );
     }
-    #endregion
 
-    #region Debug Flow Logging
     private void LogFlow(string node, string detail = null)
     {
         DevFlowLog.Log(
@@ -784,9 +728,7 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
 
         return $"role={role}, local={FormatClientId(NetworkManager.Singleton.LocalClientId)}, netId={netId}, owner={owner}";
     }
-    #endregion
 
-    #region Utility Methods
     private static string FormatInteractor(object interactor)
     {
         if (interactor == null)
@@ -829,5 +771,4 @@ public class NetworkGrabOwnership : NetworkBehaviour, IXRSelectFilter
     {
         return clientId == NoHolderClientId ? "None" : clientId.ToString();
     }
-    #endregion
 }

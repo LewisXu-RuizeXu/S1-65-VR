@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Provides visual feedback by toggling
-/// a highlight color on the object's material.
-/// </summary>
 public class BoardHighlight : MonoBehaviour
 {
     public Color highlightColor = new Color(0.8f, 0.8f, 0.8f);
@@ -21,9 +17,6 @@ public class BoardHighlight : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Enables or disables the highlight state.
-    /// </summary>
     public void ToggleHighlight(bool isOn)
     {
         if (meshRenderer != null)

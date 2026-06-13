@@ -6,23 +6,12 @@ using UnityEngine.XR.Interaction.Toolkit.Interactables;
 
 public class PotController : MonoBehaviour, IItemReceiver
 {
-    #region Constants
-
     private const string PotServeMessageName = "Pot_Serve";
     private const string PotStateMessageName = "Pot_State";
     private const string PlateContentAttachMessageName = "PlateContent_Attach";
     private const int PlateContentAttachRetryFrames = 30;
-
-    #endregion
-
-    #region Static Fields
-
     private static readonly System.Collections.Generic.List<PotController> Pots = new System.Collections.Generic.List<PotController>();
     private static bool messagesRegistered = false;
-
-    #endregion
-
-    #region Inspector Fields
 
     [Header("Auto Snap Detection")]
     public bool enableAutoSnap = true;
@@ -46,14 +35,19 @@ public class PotController : MonoBehaviour, IItemReceiver
 
     [Header("Recipe")]
     [SerializeField] private PotRecipeDatabase recipeDatabase;
+    private PotRecipeData currentRecipe;
 
     [Header("Output")]
     [SerializeField] private GameObject outputFoodPrefab;
     [SerializeField] private bool autoServeWhenPlateNearby = true;
 
     [Header("Input")]
+    [Tooltip("VR 上菜按钮，建议绑定 XRI RightHand Interaction / Activate")]
     public InputActionProperty serveAction;
+
+    [Tooltip("保留旧3D键盘输入")]
     public bool enableKeyboardFallback = true;
+
     public KeyCode keyboardServeKey = KeyCode.F;
 
     [Header("Visual")]
@@ -63,11 +57,6 @@ public class PotController : MonoBehaviour, IItemReceiver
     public bool enableHighlight = true;
     public BoardHighlight highlight;
 
-    #endregion
-
-    #region Runtime Fields
-
-    private PotRecipeData currentRecipe;
     private int currentCount = 0;
     private PotState state = PotState.Idle;
     private ulong lastIngredientOwnerClientId = ulong.MaxValue;
@@ -78,10 +67,6 @@ public class PotController : MonoBehaviour, IItemReceiver
     private int potIndex = -1;
 
     private Coroutine cookingCoroutine;
-
-    #endregion
-
-    #region Unity Lifecycle
 
     private void Awake()
     {
@@ -159,9 +144,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         UpdateHighlight();
     }
 
-    #endregion
-
-    #region IItemReceiver
+    // =====================================================
+    // IItemReceiver - VRItemSubmitter / Pickup comes here
+    // =====================================================
 
     public bool CanReceive(GameObject item)
     {
@@ -213,9 +198,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return TryAcceptIngredient(item, itemRb);
     }
 
-    #endregion
-
-    #region Pot State
+    // =====================================================
+    // Pot State
+    // =====================================================
 
     private bool CanPotAcceptIngredient()
     {
@@ -281,9 +266,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return false;
     }
 
-    #endregion
-
-    #region Ingredient Detection
+    // =====================================================
+    // Auto Snap Ingredients
+    // =====================================================
 
     private void DetectAndAutoAcceptIngredient()
     {
@@ -353,9 +338,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return hit.gameObject;
     }
 
-    #endregion
-
-    #region Ingredient Accept Logic
+    // =====================================================
+    // Ingredient Accept Logic
+    // =====================================================
 
     private bool TryAcceptIngredient(GameObject ingredient, Rigidbody ingredientRb)
     {
@@ -390,9 +375,7 @@ public class PotController : MonoBehaviour, IItemReceiver
         ClearGrabLockIfNeeded(ingredient);
 
         if (ingredient.TryGetComponent(out NetworkObject ingredientNetObj) && ingredientNetObj.IsSpawned)
-        {
             lastIngredientOwnerClientId = ingredientNetObj.OwnerClientId;
-        }
 
         SnapIngredientToPot(ingredient, ingredientRb);
 
@@ -480,9 +463,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         }
     }
 
-    #endregion
-
-    #region Cooking
+    // =====================================================
+    // Cooking
+    // =====================================================
 
     private IEnumerator CookingRoutine()
     {
@@ -497,16 +480,14 @@ public class PotController : MonoBehaviour, IItemReceiver
         BroadcastState();
 
         if (HostDataManager.Instance != null && lastIngredientOwnerClientId != ulong.MaxValue)
-        {
             HostDataManager.Instance.RecordCook(lastIngredientOwnerClientId);
-        }
 
         Debug.Log($"{name}: Cooking complete.");
     }
 
-    #endregion
-
-    #region Serving
+    // =====================================================
+    // Plate Serving - VR + 3D
+    // =====================================================
 
     private void HandlePlateServing()
     {
@@ -730,9 +711,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return plate != null && ServeToPlate(plate);
     }
 
-    #endregion
-
-    #region Player Detection
+    // =====================================================
+    // Player Detection
+    // =====================================================
 
     private void CheckPlayerInRange()
     {
@@ -751,9 +732,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         playerInRange = hits.Length > 0;
     }
 
-    #endregion
-
-    #region Highlight
+    // =====================================================
+    // Highlight
+    // =====================================================
 
     private void UpdateHighlight()
     {
@@ -785,9 +766,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         }
     }
 
-    #endregion
-
-    #region Visual
+    // =====================================================
+    // Visual
+    // =====================================================
 
     private void RefreshVisual()
     {
@@ -797,9 +778,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         }
     }
 
-    #endregion
-
-    #region Reset
+    // =====================================================
+    // Reset
+    // =====================================================
 
     public void ResetPot()
     {
@@ -818,10 +799,6 @@ public class PotController : MonoBehaviour, IItemReceiver
         BroadcastState();
         SetHighlight(false);
     }
-
-    #endregion
-
-    #region Network Helpers
 
     private bool IsNetworkActive()
     {
@@ -895,10 +872,6 @@ public class PotController : MonoBehaviour, IItemReceiver
 
         return nearestPot;
     }
-
-    #endregion
-
-    #region Network Messages
 
     private static void RegisterNetworkMessages()
     {
@@ -989,8 +962,7 @@ public class PotController : MonoBehaviour, IItemReceiver
         }
 
         NetworkManager.Singleton.StartCoroutine(
-            AttachPlateContentWhenSpawned(foodNetworkObjectId, plateNetworkObjectId)
-        );
+            AttachPlateContentWhenSpawned(foodNetworkObjectId, plateNetworkObjectId));
     }
 
     private static IEnumerator AttachPlateContentWhenSpawned(ulong foodNetworkObjectId, ulong plateNetworkObjectId)
@@ -1026,9 +998,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return true;
     }
 
-    #endregion
-
-    #region Validation
+    // =====================================================
+    // Validation
+    // =====================================================
 
     private bool ValidateReferences()
     {
@@ -1057,9 +1029,9 @@ public class PotController : MonoBehaviour, IItemReceiver
         return isValid;
     }
 
-    #endregion
-
-    #region Gizmos
+    // =====================================================
+    // Gizmos
+    // =====================================================
 
     private void OnDrawGizmosSelected()
     {
@@ -1099,6 +1071,4 @@ public class PotController : MonoBehaviour, IItemReceiver
             );
         }
     }
-
-    #endregion
 }

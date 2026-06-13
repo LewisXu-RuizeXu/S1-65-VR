@@ -2,10 +2,6 @@ using System.Collections;
 using Unity.Netcode;
 using UnityEngine;
 
-/// <summary>
-/// Maintains a persistent plate supply by respawning plates
-/// when the current plate is removed from the spawn area.
-/// </summary>
 public class PlateSpawner : MonoBehaviour
 {
     [Header("Spawn")]
@@ -90,9 +86,6 @@ public class PlateSpawner : MonoBehaviour
         isRespawning = false;
     }
 
-    // Server-authoritative spawning:
-    // only the server is allowed to create replacement plates,
-    // ensuring a consistent object state across all clients.
     private void TrySpawn()
     {
         if (platePrefab == null || spawnPoint == null)
@@ -130,12 +123,10 @@ public class PlateSpawner : MonoBehaviour
 
         if (IsNetworkActive && currentPlate.TryGetComponent(out NetworkObject networkObject) && !networkObject.IsSpawned)
         {
-            // Synchronize the newly spawned plate across all clients.
             networkObject.Spawn();
         }
     }
 
-    // Visualizes spawn and pickup detection ranges in the editor.
     private void OnDrawGizmosSelected()
     {
         Transform point = spawnPoint != null ? spawnPoint : transform;

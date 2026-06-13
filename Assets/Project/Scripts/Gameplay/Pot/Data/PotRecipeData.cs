@@ -7,5 +7,5 @@ public class PotRecipeData
     public int requiredAmount;
     public float cookTime;
     [Header("Optional")]
-    public GameObject outputPrefab;
+    public GameObject outputPrefab; 
 }

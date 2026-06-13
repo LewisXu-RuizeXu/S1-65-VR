@@ -6,7 +6,6 @@ using UnityEngine.XR.Interaction.Toolkit.Interactors;
 
 public class CuttingBoardController : MonoBehaviour, IItemReceiver
 {
-    #region Constants
     private const string AcceptIngredientMessageName = "CuttingBoard_AcceptIngredient";
     private const string ChopInputMessageName = "CuttingBoard_ChopInput";
     private const string ChopEffectMessageName = "CuttingBoard_ChopEffect";
@@ -14,14 +13,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
     private const float ClientChopSendInterval = 0.08f;
     private const float PlacedIngredientLeaveDistance = 0.45f;
     private const ulong NoActiveChopperClientId = ulong.MaxValue;
-    #endregion
 
-    #region Static Board Registry
     private static readonly System.Collections.Generic.List<CuttingBoardController> Boards = new System.Collections.Generic.List<CuttingBoardController>();
     private static bool messagesRegistered = false;
-    #endregion
 
-    #region Inspector Configuration
     [Header("Auto Snap Detection")]
     public bool enableAutoSnap = true;
     public Transform ingredientDetectPoint;
@@ -63,9 +58,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
     public AudioClip chopSoundClip;
     public float chopEffectInterval = 0.3f;
     public ParticleSystem chopVfx;
-    #endregion
 
-    #region Runtime State
     private bool isOccupied = false;
     private bool playerInRange = false;
     private bool isHighlighted = false;
@@ -84,9 +77,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
     private ulong activeChopperClientId = NoActiveChopperClientId;
     private bool lastClientChopHeld = false;
     private float nextClientChopSendTime = 0f;
-    #endregion
 
-    #region Unity Lifecycle
     private void Awake()
     {
         boardIndex = Boards.Count;
@@ -162,9 +153,9 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         HandleChopping();
     }
 
-    #endregion
-
-    #region IItemReceiver Implementation
+    // =====================================================
+    // IItemReceiver for 3D pickup interaction
+    // =====================================================
 
     public bool CanReceive(GameObject item)
     {
@@ -243,9 +234,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return false;
     }
-    #endregion
 
-    #region Board State
+    // =====================================================
+    // Board State
+    // =====================================================
 
     private bool CanBoardAcceptNewIngredient()
     {
@@ -301,9 +293,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
                placedTransform.IsChildOf(itemTransform);
     }
 
-    #endregion
+    // =====================================================
+    // Auto Snap
+    // =====================================================
 
-    #region Auto Snap
     private void DetectAndAutoAcceptIngredient()
     {
         if (ingredientDetectPoint == null) return;
@@ -358,9 +351,9 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         return hit.gameObject;
     }
 
-    #endregion
-
-    #region Ingredient Acceptance
+    // =====================================================
+    // Shared Accept Logic
+    // =====================================================
 
     private bool TryAcceptIngredient(GameObject ingredient, Rigidbody ingredientRb)
     {
@@ -431,9 +424,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             rb.isKinematic = true;
         }
     }
-    #endregion
 
-    #region Player Detection
+    // =====================================================
+    // Player Detection
+    // =====================================================
 
     private void CheckPlayerInRange()
     {
@@ -457,9 +451,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         playerInRange = hits.Length > 0;
     }
-    #endregion
 
-    #region Player Detection
+    // =====================================================
+    // Highlight
+    // =====================================================
 
     private void UpdateHighlight()
     {
@@ -488,9 +483,9 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         }
     }
 
-    #endregion
-
-    #region VR Chopping logic
+    // =====================================================
+    // VR Chopping
+    // =====================================================
     private void HandleChopping()
     {
         bool chopPressedThisFrame = IsLocalChopPressedThisFrame();
@@ -524,7 +519,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             ResetBoard();
             return;
         }
-
+	
         bool isChopping = IsAnyChopHeld(chopHeld);
 
         if (isChopping)
@@ -603,9 +598,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         }
         Debug.Log($"{name}: Chopping complete = {currentIngredientTag}");
     }
-    #endregion
 
-    #region Output Generation
+    // =====================================================
+    // Output
+    // =====================================================
 
     private bool TryGetOutputPrefab(out GameObject outputPrefab)
     {
@@ -810,9 +806,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             ? placedIngredientPoint.position
             : transform.position;
     }
-    #endregion
 
-    #region Ingredient Monitoring
     private void MonitorPlacedIngredientRemoval()
     {
         if (!isOccupied || currentIngredientObject == null || currentOutputObject != null)
@@ -888,9 +882,11 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             Mathf.Clamp(point.z, min.z, max.z)
         );
     }
-    #endregion
 
-    #region Visual and Audio Effects
+    // =====================================================
+    // Effects
+    // =====================================================
+
     private void PlayChopEffect()
     {
         BroadcastChopEffect();
@@ -931,9 +927,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             chopAudioSource.PlayOneShot(chopSoundClip);
         }
     }
-    #endregion
 
-    #region Network State Helpers
     private bool IsNetworkActive()
     {
         return NetworkManager.Singleton != null && NetworkManager.Singleton.IsListening;
@@ -948,9 +942,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
     {
         return IsNetworkActive() && NetworkManager.Singleton.IsClient && !NetworkManager.Singleton.IsServer;
     }
-    #endregion
 
-    #region Local Input Detection
     private bool IsLocalChopHeld()
     {
         if (chopAction.action != null && chopAction.action.IsPressed())
@@ -1053,9 +1045,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
                interactor.gameObject.scene.IsValid() &&
                interactor.handedness == InteractorHandedness.Right;
     }
-    #endregion
 
-    #region Carried Ingredient Interaction
     private bool TryAcceptCarriedIngredientForChop()
     {
         AvatarHandCarryController[] carryControllers = FindObjectsByType<AvatarHandCarryController>(
@@ -1080,13 +1070,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         return false;
     }
 
-    #endregion
-
-    #region Board Action Lock
     private bool IsAnyChopHeld(bool localChopHeld)
     {
         PruneExpiredRemoteChoppers();
-
+	
         ulong localClientId = GetLocalChopperClientId();
         bool localHeld = playerInRange && localChopHeld;
 
@@ -1204,9 +1191,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return NetworkManager.ServerClientId;
     }
-    #endregion
 
-    #region Ownership Management
     private void ClearGrabLockIfNeeded(GameObject item)
     {
         if (!IsNetworkActive() || !NetworkManager.Singleton.IsServer || item == null)
@@ -1234,9 +1219,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             networkObject.ChangeOwnership(NetworkManager.ServerClientId);
         }
     }
-    #endregion
 
-    #region Client Chop Synchronization
     private void HandleClientChopping()
     {
         bool chopPressedThisFrame = IsLocalChopPressedThisFrame();
@@ -1283,9 +1266,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
         NetworkManager.Singleton.CustomMessagingManager.SendNamedMessage(ChopInputMessageName, NetworkManager.ServerClientId, writer);
         writer.Dispose();
     }
-    #endregion
 
-    #region Network Messaging
     private void BroadcastChopEffect()
     {
         if (!IsNetworkActive() || !NetworkManager.Singleton.IsServer)
@@ -1308,9 +1289,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return transform.position;
     }
-    #endregion
 
-    #region Player Range Detection
     private bool IsLocalPlayerInRange()
     {
         NetworkObject localPlayerObject = GetLocalPlayerObject();
@@ -1433,9 +1412,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return client.PlayerObject;
     }
-    #endregion
 
-    #region Board Lookup
     private static CuttingBoardController FindNearestBoard(Vector3 position)
     {
         CuttingBoardController nearestBoard = null;
@@ -1459,9 +1436,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return nearestBoard;
     }
-    #endregion
 
-    #region Custom Message Registration
     private static void RegisterNetworkMessages()
     {
         if (messagesRegistered || NetworkManager.Singleton == null)
@@ -1497,9 +1472,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
     {
         NetworkManager.Singleton.CustomMessagingManager.RegisterNamedMessageHandler(ChopEffectMessageName, OnChopEffectMessage);
     }
-    #endregion
 
-    #region Custom Message Handlers
     private void SendAcceptIngredientRequest(GameObject item)
     {
         if (item == null ||
@@ -1597,9 +1570,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         board.PlayLocalChopEffect();
     }
-    #endregion
 
-    #region Reset and Validation
+    // =====================================================
+    // Reset
+    // =====================================================
 
     private void ResetBoard()
     {
@@ -1617,6 +1591,10 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         SetHighlight(false);
     }
+
+    // =====================================================
+    // Validation
+    // =====================================================
 
     private bool ValidateReferences()
     {
@@ -1643,9 +1621,7 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
 
         return isValid;
     }
-    #endregion
 
-    #region Editor Gizmos
     private void OnDrawGizmosSelected()
     {
         if (ingredientDetectPoint != null)
@@ -1684,5 +1660,4 @@ public class CuttingBoardController : MonoBehaviour, IItemReceiver
             );
         }
     }
-    #endregion
 }

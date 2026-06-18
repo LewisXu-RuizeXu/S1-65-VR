@@ -95,6 +95,14 @@ Assets/Project/
 
 ## Usage Guide
 
+### Build Download
+
+The prebuilt Unity builds for macOS and Windows are available here:
+
+[Download Builds](https://uao365-my.sharepoint.com/personal/a1949402_adelaide_edu_au/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fa1949402%5Fadelaide%5Fedu%5Fau%2FDocuments%2FUnity%20Builds&viewid=e7fa8ec0%2Dedf7%2D482d%2Dbef5%2Dc09d8b872504&sharingv2=true&fromShare=true&at=9&CID=52448b10%2D61aa%2D4262%2Dbd89%2D5b10eae50194&FolderCTID=0x01200053F6CF22CF6C4242B2FEBF48B054326D&view=0)
+
+After downloading, select the package for your operating system, extract it, and launch the application.
+
 ### Real VR Testing Setup
 
 1. Power on the Meta Quest Pro headset.

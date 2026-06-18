@@ -6,7 +6,7 @@ Prerequisites
 - Recommended Unity version: 6000.3.11f1 or a compatible newer version.
 - If using a real VR device, connect and enable it and ensure the XR Device Simulator is disabled; if using the XR Device Simulator, enable the Simulator (do not enable both).
 
-### Real VR Testing Setup
+Real VR Testing Setup
 
 1. Power on the Meta Quest Pro headset.
 2. Connect the headset to the PC using a USB-C cable.

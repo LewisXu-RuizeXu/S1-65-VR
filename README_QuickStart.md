@@ -6,6 +6,17 @@ Prerequisites
 - Recommended Unity version: 6000.3.11f1 or a compatible newer version.
 - If using a real VR device, connect and enable it and ensure the XR Device Simulator is disabled; if using the XR Device Simulator, enable the Simulator (do not enable both).
 
+### Real VR Testing Setup
+
+1. Power on the Meta Quest Pro headset.
+2. Connect the headset to the PC using a USB-C cable.
+3. Open Meta Horizon Link on the PC and make sure the headset is detected.
+4. Put on the headset and press the Meta button on the right controller.
+5. Select `USB Link` to enter the Quest Link environment.
+6. Open the project in the recommended Unity version listed above.
+7. Open the required scene and click `Play` in the Unity Editor.
+8. The application will run directly in the Meta Quest Pro headset.
+
 Quick steps
 1. Open the project
    - Open the project root folder with Unity Hub.

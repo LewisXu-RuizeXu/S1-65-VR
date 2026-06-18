@@ -95,6 +95,17 @@ Assets/Project/
 
 ## Usage Guide
 
+### Real VR Testing Setup
+
+1. Power on the Meta Quest Pro headset.
+2. Connect the headset to the PC using a USB-C cable.
+3. Open Meta Horizon Link on the PC and make sure the headset is detected.
+4. Put on the headset and press the Meta button on the right controller.
+5. Select `USB Link` to enter the Quest Link environment.
+6. Open the project in the recommended Unity version listed above.
+7. Open the required scene and click `Play` in the Unity Editor.
+8. The application will run directly in the Meta Quest Pro headset.
+
 ### 1. Open The Project
 
 1. Open the project root folder with Unity Hub.

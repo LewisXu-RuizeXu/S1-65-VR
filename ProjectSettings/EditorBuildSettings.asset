@@ -12,7 +12,6 @@ EditorBuildSettings:
     path: Assets/Project/Scene/MultipleScene/multiple_scene_kitchen.unity
     guid: 19ca2b0e70efa40808603ab7ef5570a5
   m_configObjects:
-    Unity.XR.Oculus.Settings: {fileID: 11400000, guid: c3757916d54181947899611dac3b6a42, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 7006733327bf4446686e87bb89310e08, type: 2}
     com.unity.xr.openxr.settings4: {fileID: 11400000, guid: f062c846a399840a88afc981eb275424, type: 2}
